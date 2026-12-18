@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personal academic website.">
+<!-- EDIT: your name, as it should appear in the browser tab and search results -->
+<title>Your Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,350..500&family=Public+Sans:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #E9EBEE;
+    --ink: #1B1F24;
+    --muted: #5B636D;
+    --line: #C9CED5;
+    --link: #2B4A9B;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+
+  .page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .home-link {
+    font: 500 20px/1.2 var(--serif);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav { display: flex; gap: 22px; }
+  nav a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 4px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  main { padding-top: 56px; }
+
+  h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0 0 20px;
+  }
+  h1 { font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.02; }
+  h2 { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.1; }
+
+  .role { color: var(--muted); margin: 0 0 28px; }
+  .bio p { margin: 0 0 16px; }
+  .contact { margin-top: 28px; color: var(--muted); font-size: 15px; }
+
+  .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .projects h3 { font: 500 1.2rem/1.35 var(--serif); margin: 0 0 4px; }
+  .projects p { margin: 0; }
+  .meta { color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <!-- EDIT: your name -->
+    <a class="home-link" href="#home">Your Name</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Landing page -->
+    <section data-view="home">
+      <!-- EDIT: your name, your position, and a few sentences about yourself -->
+      <h1>Your Name</h1>
+      <p class="role">PhD Candidate, Department, University</p>
+      <div class="bio">
+        <p>A few sentences about who you are and what you study.</p>
+        <p>Add another paragraph here if you need one, or delete this one.</p>
+      </div>
+      <p class="contact">Email: you@example.edu</p>
+    </section>
+
+    <!-- Projects tab -->
+    <section data-view="projects" hidden>
+      <h2>Projects</h2>
+      <ul class="projects">
+        <!-- EDIT: copy this <li> block once per project. To link a PDF in this repo,
+             use its file name, e.g. <a href="my-paper.pdf">Project title</a> -->
+        <li>
+          <h3>Project title</h3>
+          <p class="meta">Coauthors · Year</p>
+          <p>A sentence or two describing the project.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Shows the landing page or the Projects tab based on the address (#projects).
+  const views = [...document.querySelectorAll("[data-view]")];
+  const tabs = [...document.querySelectorAll("nav a")];
+  function route() {
+    const name = location.hash.slice(1);
+    const target = views.some(v => v.dataset.view === name) ? name : "home";
+    views.forEach(v => { v.hidden = v.dataset.view !== target; });
+    tabs.forEach(a => {
+      if (a.getAttribute("href") === "#" + target) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", route);
+  route();
+</script>
+</body>
+</html>
